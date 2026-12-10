@@ -1,0 +1,17 @@
+name: Workflow Lint
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  actionlint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint GitHub Actions
+        uses: reviewdog/action-actionlint@v1
+        with:
+          actionlint_flags: -color
